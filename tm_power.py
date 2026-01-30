@@ -71,7 +71,6 @@ class TmPlug:
       response.close()
     except Exception as ex:
       self.debug(f"failed to query data from {self._url} with exception: {ex}")
-      resp.append(None)
       response.socket.close()
       response.close()
 
