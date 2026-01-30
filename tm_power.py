@@ -7,11 +7,11 @@
 # Website: https://github.com/bablokb/circuitpython-tm_power
 # ----------------------------------------------------------------------------
 
-""" class TmPower - public visible interface class """
+""" class TmPlug - public visible interface class """
 
 import time
 
-class TmPower:
+class TmPlug:
   """ interface class for Tasmota driven smart plugs """
 
   TIMEOUT = 2
@@ -63,7 +63,7 @@ class TmPower:
 
     response = None
     try:
-      response = self._req.get(self._url, timeout=TmPower.TIMEOUT)
+      response = self._req.get(self._url, timeout=TmPlug.TIMEOUT)
       data = response.json()
       self._data              = data["StatusSNS"]["ENERGY"]
       self._data["timestamp"] = data["StatusSNS"]["Time"].replace('T',' ')
