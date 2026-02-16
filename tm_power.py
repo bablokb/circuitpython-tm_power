@@ -67,12 +67,14 @@ class TmPlug:
       data = response.json()
       self._data              = data["StatusSNS"]["ENERGY"]
       self._data["timestamp"] = data["StatusSNS"]["Time"].replace('T',' ')
-      response.socket.close()
+      if getattr(response,"socket",None):
+        response.socket.close()
       response.close()
     except Exception as ex:
       self.debug(f"failed to query data from {self._url} with exception: {ex}")
       if response:
-        response.socket.close()
+        if getattr(response,"socket",None):
+          response.socket.close()
         response.close()
 
   # --- return data   --------------------------------------------------------
