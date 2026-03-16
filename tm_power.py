@@ -76,6 +76,7 @@ class TmPlug:
         if getattr(response,"socket",None):
           response.socket.close()
         response.close()
+      raise
 
   # --- return data   --------------------------------------------------------
 
